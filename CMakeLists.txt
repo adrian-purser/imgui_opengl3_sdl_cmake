@@ -40,10 +40,16 @@ set( SDL_SHARED OFF CACHE BOOL "" FORCE )
 set( SDL_TEST_ENABLED_BY_DEFAULT OFF CACHE BOOL "" FORCE )
 set( SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE )
 
+set( SDL_CMAKE_GIT_REPO "https://github.com/libsdl-org/SDL" CACHE STRING "SDL Git Repository")
+set( SDL_CMAKE_GIT_TAG "main" CACHE STRING "SDL Git Branch/Tag")
+
+message(STATUS "SDL Git Repository: ${SDL_CMAKE_GIT_REPO}")
+message(STATUS "SDL Git Branch/Tag: ${SDL_CMAKE_GIT_TAG}")
+
 FetchContent_Declare(
     SDL
-    GIT_REPOSITORY  https://github.com/libsdl-org/SDL
-    GIT_TAG         main
+    GIT_REPOSITORY  ${SDL_CMAKE_GIT_REPO}
+    GIT_TAG         ${SDL_CMAKE_GIT_TAG}
     GIT_SHALLOW     TRUE
 #    GIT_PROGRESS    TRUE
 )
